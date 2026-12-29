@@ -23,9 +23,9 @@ if ($Versioned) {
 New-Item -ItemType Directory -Force -Path $out | Out-Null
 $exe = "target/$target/release/download-buster.exe"
 Copy-Item -LiteralPath $exe -Destination "$out/DownloadBuster.exe"
-Copy-Item -LiteralPath 'README.md','docs/validation.md','config.example.toml','assets/fonts/OFL.txt' -Destination $out
+Copy-Item -LiteralPath 'README.md','config.example.toml','assets/fonts/OFL.txt' -Destination $out
 $notices | Set-Content -LiteralPath "$out/THIRD-PARTY.txt" -Encoding utf8
-$files = 'DownloadBuster.exe','OFL.txt','THIRD-PARTY.txt','README.md','config.example.toml','validation.md'
+$files = 'DownloadBuster.exe','OFL.txt','THIRD-PARTY.txt','README.md','config.example.toml'
 $paths = foreach ($file in $files) { Join-Path $out $file }
 $zip = 'dist/DownloadBuster-win-x64.zip'
 Compress-Archive -LiteralPath $paths -DestinationPath $zip -Force
