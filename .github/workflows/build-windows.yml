@@ -1,0 +1,36 @@
+name: Windows ビルド
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Windows x64
+    runs-on: windows-2025
+    timeout-minutes: 30
+    env:
+      RUSTUP_TOOLCHAIN: stable-x86_64-pc-windows-msvc
+    steps:
+      - name: ソースコードを取得
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Rust の依存パッケージを取得
+        shell: pwsh
+        run: cargo fetch --locked
+
+      - name: Windows 版をビルドして ZIP を作成
+        shell: pwsh
+        run: ./package.ps1 -Versioned
+
+      - name: 配布用 ZIP を保存
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/DownloadBuster-win-x64.zip
+          archive: false
+          if-no-files-found: error

@@ -1,0 +1,25 @@
+# %LOCALAPPDATA%\DownloadBuster\config.toml
+# 終了してから編集してください。次回起動時に読み込みます。
+[effects]
+enabled = true
+units = "si" # "si" または "iec"
+combo_timeout_ms = 2200
+text_lifetime_ms = 2200
+max_fps = 60
+max_particles = 4096
+max_active_effects = 32
+max_surfaces = 8
+reduced_motion = false
+flash_enabled = true
+
+[observer]
+batch_window_ms = 150
+folder_scan_max_entries = 100000
+folder_scan_timeout_ms = 2000
+icon_cache_mib = 16
+worker_threads = 2
+
+[app]
+# 自動起動の登録・解除はトレイメニューで行います。
+autostart = false
+debug_logging = false
